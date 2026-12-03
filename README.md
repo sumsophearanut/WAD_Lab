@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # EduRisk Analytics Backend API
 
 This is the Lab 08 FastAPI backend for EduRisk Analytics.
@@ -62,3 +63,6 @@ Pydantic schemas, POST requests, database integration, authentication, testing, 
 Name:
 Student ID:
 Class:
+=======
+# WAD_Lab
+>>>>>>> b82c65f7c570c86c6a3faf84da7c6921f578efe2

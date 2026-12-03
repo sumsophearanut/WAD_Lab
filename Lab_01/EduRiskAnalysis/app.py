@@ -6,6 +6,7 @@ st.set_page_config(
     page_icon="🎓",
     layout="wide"
 )
+<<<<<<< HEAD
 
 # ---------------------------------------------------------------
 # STYLE: colors, fonts and custom CSS
@@ -172,6 +173,8 @@ def styled_table(df):
 
 inject_css()
 
+=======
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
 #8 Upadate the student dataset
 student_df = pd.DataFrame({
     "Student Name": ["Dara", "Sophea", "Vuthy", "Malis", "Rithy", "Sreyneang", "Chan", "Bopha"],
@@ -196,7 +199,11 @@ student_df["Risk Level"] = student_df.apply(
 )
 # 11 Upadate sidebar navigation
 with st.sidebar:
+<<<<<<< HEAD
     st.title("🎓 EduRisk Menu")
+=======
+    st.title("EduRisk Menu")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
     selected_page = st.radio(
         "Select Page",
         ["Home", "Dashboard", "Student Data", "Risk Checker", "About"]
@@ -204,6 +211,7 @@ with st.sidebar:
 
 #12 Upadate home page
 if selected_page == "Home":
+<<<<<<< HEAD
     st.markdown(
         """
         <div class="hero">
@@ -214,6 +222,10 @@ if selected_page == "Home":
         """,
         unsafe_allow_html=True,
     )
+=======
+    st.title("🎓 EduRisk Analytics")
+    st.subheader("Interactive Student Risk Monitoring Dashboard")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
     st.write("Welcome to Lab 02.")
     st.write("In this lab, you will use Streamlit widgets to explore student performance data.")
     st.success("Lab 02 app is running successfully!")
@@ -225,6 +237,7 @@ elif selected_page == "Dashboard":
     st.write("Use the filters below to explore student performance.")
 
     #14 add course filter
+<<<<<<< HEAD
     filter_col1, filter_col2 = st.columns(2)
 
     with filter_col1:
@@ -247,6 +260,32 @@ elif selected_page == "Dashboard":
 
     with slider_col2:
         min_score = st.slider("Minimum Score", 0, 100, 0)
+=======
+    selected_course = st.selectbox(
+        "Select Course",
+        ["All"] + list(student_df["Course"].unique())
+    )
+    #15 Add the risk level filter
+    selected_risk = st.selectbox(
+        "Select Risk Level",
+        ["All", "Low Risk", "Medium Risk", "High Risk"]
+    )
+
+    #16 17 add the minimum attendance and score filters
+    min_attendance = st.slider(
+        "Minimum Attendance",
+        0,
+        100,
+        0
+    )
+
+    min_score = st.slider(
+        "Minimum Score",
+        0,
+        100,
+        0
+    )
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
 
     #18 add filtering logic
     filtered_df = student_df.copy()
@@ -297,11 +336,20 @@ elif selected_page == "Dashboard":
     #20 add show or Hide Dataset checkbox
     show_data = st.checkbox("Show Filtered Dataset", True)
 
+<<<<<<< HEAD
     if show_data:
         st.subheader("Filtered Student Dataset")
         st.dataframe(styled_table(filtered_df), use_container_width=True, hide_index=True)
 
         #21 Add download button
+=======
+    
+    if show_data:
+        st.subheader("Filtered Student Dataset")
+        st.dataframe(filtered_df)
+
+        #21 Add download button 
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
         csv = filtered_df.to_csv(index=False)
 
         st.download_button(
@@ -322,18 +370,30 @@ elif selected_page == "Dashboard":
 
         if len(filtered_df) > 0:
             score_chart = filtered_df.set_index("Student Name")["Score"]
+<<<<<<< HEAD
             st.bar_chart(score_chart, color="#2F5BEA")
         else:
             st.warning("No students match these filters. Lower the minimum score or attendance.")
+=======
+            st.bar_chart(score_chart)
+        else:
+            st.warning("No data available for score chart.")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
     #add risk level count chart
     with chart_col2:
         st.write("Risk Level Count")
 
         if len(filtered_df) > 0:
             risk_count = filtered_df["Risk Level"].value_counts()
+<<<<<<< HEAD
             st.bar_chart(risk_count, color="#172A46")
         else:
             st.warning("No students match these filters. Lower the minimum score or attendance.")
+=======
+            st.bar_chart(risk_count)
+        else:
+            st.warning("No data available for risk chart.")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
 
 #24 update the student data page
 elif selected_page == "Student Data":
@@ -361,23 +421,33 @@ elif selected_page == "Student Data":
         st.metric("High Risk Students", high_risk_students)
 
     st.subheader("Full Student Dataset")
+<<<<<<< HEAD
     st.dataframe(styled_table(student_df), use_container_width=True, hide_index=True)
+=======
+    st.dataframe(student_df)
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
 #25 Create the risk checker page
 elif selected_page == "Risk Checker":
     st.title("Single Student Risk Checker")
 
     with st.form("risk_checker_form"):
         input_name = st.text_input("Student Name")
+<<<<<<< HEAD
         form_col1, form_col2 = st.columns(2)
         with form_col1:
             input_score = st.number_input("Score", 0, 100, 50)
         with form_col2:
             input_attendance = st.number_input("Attendance", 0, 100, 50)
+=======
+        input_score = st.number_input("Score", 0, 100, 50)
+        input_attendance = st.number_input("Attendance", 0, 100, 50)
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
         submitted = st.form_submit_button("Check Risk")
 
     if submitted:
         risk_result = get_risk_level(input_score, input_attendance)
 
+<<<<<<< HEAD
         st.markdown(
             f"""
             <div class="result-card">
@@ -389,6 +459,18 @@ elif selected_page == "Risk Checker":
             """,
             unsafe_allow_html=True,
         )
+=======
+        st.write("Student Name:", input_name)
+        st.write("Score:", input_score)
+        st.write("Attendance:", input_attendance)
+
+        if risk_result == "Low Risk":
+            st.success("Risk Level: Low Risk")
+        elif risk_result == "Medium Risk":
+            st.warning("Risk Level: Medium Risk")
+        else:
+            st.error("Risk Level: High Risk")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
 #26 update the about page
 else:
     st.title("About")
@@ -396,4 +478,8 @@ else:
     st.write("Course: Web App Development for Data Science")
     st.write("Project Theme: EduRisk Analytics")
     st.write("Topic: Streamlit Interactive Dashboard")
+<<<<<<< HEAD
     st.info("Ethics Reminder: Risk prediction should support students, not punish them.")
+=======
+    st.info("Ethics Reminder: Risk prediction should support students, not punish them.")
+>>>>>>> 1685622a23834ac02dca56ec4b2d6d45d3f3fe09
